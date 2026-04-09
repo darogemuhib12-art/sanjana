@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sanjana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            --text-main: #5a5450;
+            --text-muted: #8c857f;
+            --accent-soft: #d4a373;
+            --white: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Subtle blurred background shapes */
+        .shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: #fae1dd;
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: #f0efeb;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px 20px;
+            /* Shifted slightly upward as requested */
+            transform: translateY(-5vh);
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 300;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: breathing 4s ease-in-out infinite;
+        }
+
+        .message-content {
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 300;
+            opacity: 0; /* Handled by JS for line-by-line reveal */
+            transform: translateY(10px);
+            transition: all 1s ease;
+        }
+
+        p.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .divider {
+            width: 30px;
+            height: 1px;
+            background: var(--accent-soft);
+            margin: 2rem auto;
+            opacity: 0.5;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes breathing {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            p { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="container">
+        <h1>Sanjana</h1>
+        
+        <div class="message-content" id="messageContainer">
+            <p>I want to say sorry.</p>
+            <p>During that event, when the discussion about changing the class leader happened, I supported it. That was my mistake.</p>
+            <p>You were handling everything well, and looking back, I realize that clearly now.</p>
+            <p>You showed real leadership, and you managed things in a way that deserved respect.</p>
+            
+            <div class="divider"></div>
+            
+            <p>I also want to say thank you — for the time we worked together in FY.</p>
+            <p>That group project, building a game in Scratch, is something I’ll always remember.</p>
+            <p>We were around ten people, and somehow it all came together really well.</p>
+            <p>It was a good time, and honestly, we knew we had made the best game.</p>
+            
+            <div class="divider"></div>
+            
+            <p>I just wanted to acknowledge all of this properly.</p>
+            <p>I’m sorry for my part back then, and I appreciate what you did.</p>
+            <p>Wishing you a life full of happiness, success, and peace ahead.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const paragraphs = document.querySelectorAll('p, .divider');
+            
+            // Staggered reveal effect
+            paragraphs.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('reveal');
+                }, 800 + (index * 400)); // Delay start then reveal every 400ms
+            });
+        });
+    </script>
+</body>
+</html>
